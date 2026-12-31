@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#253e59">
+  <meta name="description" content="جولة بصرية مستقلة في دبي. استكشف مشاريع إعمار بين خور دبي وبحيرات ذا أويسيس وشاطئ البحر.">
+  <title>إعمار | دبي من منظور آخر</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="preload" href="assets/thmanyahsans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/sky.webp" as="image">
+  <link rel="preload" href="assets/dawn.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/gsap.min.js"></script>
+  <script defer src="assets/ScrollTrigger.min.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="logo" viewBox="0 0 1000 172">
+        <g fill="currentColor">
+          <path d="M0 3H121L124 23C120 13 113 10 99 10H31V80H89Q100 80 103 74V94Q100 87 89 87H31V161H102C118 161 125 157 130 145L125 169H0Q8 167 8 155V17Q8 5 0 3Z"/>
+          <path d="M162 169Q171 166 172 151L181 19Q182 6 174 3H201L275 137L343 3H370Q362 6 363 19L371 151Q372 166 381 169H341Q350 166 349 152L342 25L268 171H266L190 32L182 151Q181 166 191 169Z"/>
+          <path id="arch" fill-rule="evenodd" d="M400 169Q409 165 415 151L485 1H489L562 151Q569 165 577 169H535Q541 166 536 155L517 114H442L424 155Q419 166 428 169ZM445 107H514L479 33Z"/>
+          <use href="#arch" x="195"/>
+          <path fill-rule="evenodd" d="M798 3H870C912 3 944 13 944 45C944 71 921 83 895 87C931 97 948 159 999 169H956C928 164 907 104 880 94Q872 90 854 90H829V153Q829 166 838 169H798Q806 166 806 153V19Q806 6 798 3ZM829 10V83H862C902 83 919 70 919 45Q919 10 865 10Z"/>
+        </g>
+      </symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M19 19 5 5m0 13V5h13"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <clipPath id="spire" clipPathUnits="objectBoundingBox">
+        <polygon id="silhouette" points="0.45,0 0.55,0 0.55,1 0.45,1"/>
+      </clipPath>
+    </defs>
+  </svg>
+  <div id="track" aria-hidden="true"></div>
+  <div id="stage">
+    <header>
+      <button class="menu-link" data-open="menu"><i aria-hidden="true"></i><span data-t="menu">القائمة</span></button>
+      <button class="mini" data-jump="0" aria-label="إعمار"><svg viewBox="0 0 1000 172" aria-hidden="true"><use href="#logo"/></svg></button>
+      <div class="utilities">
+        <button class="lang" id="language"><svg class="icon"><use href="#globe"/></svg><span>EN</span></button>
+        <button class="contact" data-open="contact"><span data-t="contact">تواصل معنا</span><svg class="icon diag"><use href="#diagonal"/></svg></button>
+      </div>
+    </header>
+    <main>
+      <section id="cover" class="scene">
+        <div class="sky plane"><img src="assets/sky.webp" fetchpriority="high" alt=""></div>
+        <h1><span class="sr" data-t="page">إعمار، دبي من منظور آخر</span><svg class="title" viewBox="0 0 1000 172" aria-hidden="true"><use href="#logo"/></svg></h1>
+        <div class="tower plane"><img src="assets/dawn.webp" fetchpriority="high" alt=""></div>
+        <div class="clouds"><img src="assets/cloud.webp" alt=""></div>
+        <div class="intro">
+          <h2 data-t="heading">دبي من منظور آخر</h2>
+          <button class="explore" data-jump="1"><span data-t="explore">استكشف المشاريع</span><span class="round"><svg class="icon"><use href="#down"/></svg></span></button>
+        </div>
+      </section>
+
+      <section class="scene property" id="creek" inert>
+        <div class="frame">
+          <div class="view"><img src="assets/creek.webp" alt=""></div>
+          <div class="water"><img src="assets/creek.webp" alt=""></div>
+          <div class="lens"><img src="assets/palm.webp" alt=""></div>
+        </div>
+        <div class="words"></div>
+        <button class="spot" data-point="0" aria-expanded="false"><svg class="icon"><use href="#plus"/></svg><span></span></button>
+      </section>
+
+      <section class="scene property" id="villa" inert>
+        <div class="frame">
+          <div class="view"><img src="assets/villa.webp" alt=""></div>
+          <div class="water"><img src="assets/villa.webp" alt=""></div>
+          <div class="lens"><img src="assets/palm.webp" alt=""></div>
+        </div>
+        <div class="words"></div>
+        <button class="spot" data-point="1" aria-expanded="false"><svg class="icon"><use href="#plus"/></svg><span></span></button>
+      </section>
+
+      <section class="scene property" id="bay" inert>
+        <div class="frame">
+          <div class="night"><img src="assets/night.webp" alt=""></div>
+          <div class="day"><img src="assets/day.webp" alt=""></div>
+        </div>
+        <div class="comparison">
+          <div class="grip">
+            <span data-t="day">نهار</span><b><svg class="icon" viewBox="0 0 30 24"><path d="m10 6-6 6 6 6m10-12 6 6-6 6"/></svg></b><span data-t="night">مساء</span>
+          </div>
+          <input id="reveal" type="range" min="0" max="100" value="48" dir="ltr" aria-label="نسبة ضوء النهار">
+        </div>
+        <div class="words"></div>
+      </section>
+
+      <section class="scene" id="finale" inert>
+        <div class="frame">
+          <div class="view"><img src="assets/dusk.webp" alt=""></div>
+          <div class="water"><img src="assets/dusk.webp" alt=""></div>
+        </div>
+        <div class="closing">
+          <h2 data-t="final">أيّ إطلالة تختار؟</h2>
+          <div id="choices"></div>
+          <button class="pill" data-open="detail"><span data-t="details">تفاصيل المشروع</span><svg class="icon diag"><use href="#diagonal"/></svg></button>
+        </div>
+        <small data-t="notice">تصوّر تصميمي مستقل. الصور تخيّلية.</small>
+      </section>
+    </main>
+    <div class="mist" aria-hidden="true"><img src="assets/cloud.webp" alt=""></div>
+    <div class="slats" aria-hidden="true"></div>
+    <div class="shutters" aria-hidden="true"><div></div><div></div></div>
+    <footer>
+      <button class="audio" id="audio" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span data-t="soundOff">تشغيل الصوت</span></button>
+      <div class="location"><svg class="icon"><use href="#pin"/></svg><span data-t="city">دبي، الإمارات العربية المتحدة</span></div>
+      <nav id="steps" aria-label="المشاريع"></nav>
+      <button class="round" id="next"><svg class="icon"><use href="#down"/></svg></button>
+    </footer>
+  </div>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div id="panel">
+      <button class="round close" aria-label="إغلاق" autofocus><svg class="icon"><use href="#close"/></svg></button>
+      <div id="content"></div>
+    </div>
+  </dialog>
+  <noscript><a href="https://www.emaar.com/ar">تصفّح موقع إعمار الرسمي</a></noscript>
+</body>
+</html>
