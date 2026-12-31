@@ -1,0 +1,8 @@
+{
+  "name": "إعمار | دبي من منظور آخر",
+  "description": "جولة بصرية مستقلة في دبي. استكشف مشاريع إعمار بين خور دبي وبحيرات ذا أويسيس وشاطئ البحر.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
