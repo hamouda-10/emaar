@@ -93,6 +93,10 @@ function pick(n){
 
 function refreshNav(){
   all('#steps button').forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));
+  all('.top-nav button').forEach((b,i)=>{
+    const isActive = current === i || (current === 4 && i === 3);
+    b.setAttribute('aria-current',String(isActive));
+  });
   $('#next').classList.toggle('top',current===4);
   label($('#next'),current===4?copy.home:copy.next);
 }
@@ -198,7 +202,7 @@ function go(n){
 initArabicUI();
 
 // Outline follows the setbacks of Burj Khalifa in the supplied 1672 by 941 plate.
-// Keeps both the Ruq'ah title and the Emirates A380 plane cleanly behind the tower silhouette.
+// Keeps both the English EMAAR wordmark and the Emirates A380 plane cleanly behind the tower silhouette.
 const outline=[[833,9],[833,52],[831,52],[831,100],[827,101],[827,157],[822,159],[822,232],[812,235],[811,335],[801,339],[800,497],[788,499],[788,647],[777,647],[777,775],[766,776],[767,910],[755,910],[755,941],[907,941],[907,839],[896,835],[895,665],[881,664],[880,481],[868,479],[866,290],[857,286],[856,219],[851,217],[850,170],[847,169],[846,126],[841,124],[841,77],[837,76],[837,52],[835,52],[835,9]];
 $('#silhouette').setAttribute('points',outline.map(([x,y])=>x/1672+','+y/941).join(' '));
 
@@ -219,48 +223,48 @@ function buildTour(){
   tl = gsap.timeline({paused:true,defaults:{ease:'none'}});
   const thumb = matchMedia('(max-aspect-ratio: 1/1)').matches;
 
-  // Timeline units are scene indices (0..4). Reversing scroll smoothly replays every transition & flight path.
   tl.to({end:0},{end:4,duration:4},0);
 
   const step = calm ? 0 : .19;
   tl.to('.location',{autoAlpha:0,duration:step},calm?.5:.08)
-    .to('#steps,#next,.mini',{autoAlpha:1,duration:step},calm?.5:.64)
+    .to('#steps,#next',{autoAlpha:1,duration:step},calm?.5:.64)
     .to(stage,{'--shade':.52,duration:step},calm?.5:.57);
 
   if(calm){
-    gsap.set('.emirates-plane',{x:thumb?'14vw':'10vw',y:'8vh',scale:.88,rotation:-4});
+    gsap.set('.emirates-plane',{x:thumb?'2vw':'9vw',y:'2vh',scale:.92,rotation:-4});
     for(let i=1;i<=4;i++){
       tl.set(scenes[i-1],hidden,i-.5).set(scenes[i],visible,i-.5);
     }
   }else{
-    // Emirates A380 single majestic pass behind Burj Khalifa (scrubbed bidirectionally on scroll!)
-    // Scroll down -> flies smoothly left-to-right behind the tower and ascends out of frame once.
-    // Scroll up -> glides backward cleanly along the exact same trajectory.
-    const startX = thumb ? '-6vw' : '7vw';
+    // Emirates A380 starts gracefully positioned across the left "E" of EMAAR (matching reference!)
+    // On scroll down -> flies smoothly left-to-right behind Burj Khalifa once and exits right.
+    // On scroll up -> glides backward cleanly along the exact same trajectory.
+    const startX = thumb ? '-2vw' : '9.5vw';
     const midX = thumb ? '30vw' : '40vw';
     const endX = thumb ? '114vw' : '112vw';
 
     tl.fromTo('.emirates-plane',
-        {x:startX,y:thumb?'13vh':'11vh',scale:thumb?.82:.86,rotation:-3.5,opacity:1},
-        {x:midX,y:thumb?'4vh':'0vh',scale:thumb?.94:.96,rotation:-6.5,opacity:1,duration:.30,ease:'power1.inOut'},
+        {x:startX,y:thumb?'4vh':'2vh',scale:thumb?.86:.94,rotation:-3.5,opacity:1},
+        {x:midX,y:thumb?'-4vh':'-6vh',scale:thumb?.96:1.0,rotation:-6.5,opacity:1,duration:.30,ease:'power1.inOut'},
         0
       )
       .to('.emirates-plane',
-        {x:endX,y:thumb?'-9vh':'-12vh',scale:thumb?1.02:1.05,rotation:-9,opacity:.92,duration:.30,ease:'power1.in'},
+        {x:endX,y:thumb?'-14vh':'-17vh',scale:thumb?1.04:1.06,rotation:-9,opacity:.92,duration:.30,ease:'power1.in'},
         .30
       )
       .fromTo('.contrail',
-        {scaleX:.45,opacity:.28},
-        {scaleX:1.15,opacity:.75,duration:.30,ease:'power1.out'},
+        {scaleX:.72,opacity:.68},
+        {scaleX:1.25,opacity:.88,duration:.30,ease:'power1.out'},
         0
       )
       .to('.contrail',
-        {scaleX:1.35,opacity:.15,duration:.28,ease:'power1.in'},
+        {scaleX:1.4,opacity:.18,duration:.28,ease:'power1.in'},
         .30
       );
 
     // Descend through the clouds, uncovering Dubai Creek from below.
     tl.to('.intro',{autoAlpha:0,y:42,duration:.23},0)
+      .to('.corner-arcs',{autoAlpha:0,x:40,duration:.28},0)
       .to('h1',{yPercent:'-=100',scale:1.08,duration:.48},0)
       .to('h1',{autoAlpha:0,duration:.23},.16)
       .to('.sky',{scale:1.18,yPercent:'-=1',duration:.76},0)
@@ -379,7 +383,8 @@ run();
 if(!calm&&!testing&&scrollY<4){
   gsap.timeline({defaults:{ease:'power3.out'}})
     .from('.title',{scale:.93,opacity:0,duration:1.15})
-    .from('.emirates-plane img',{x:'-12vw',opacity:0,duration:1.25,ease:'power2.out'},.12)
+    .from('.corner-arcs',{opacity:0,duration:1.3},.15)
+    .from('.emirates-plane img',{x:'-10vw',opacity:0,duration:1.2,ease:'power2.out'},.12)
     .from('.intro>*',{opacity:0,y:18,stagger:.12,duration:.75},.25)
     .from('header,footer',{opacity:0,duration:.75},.1);
 }

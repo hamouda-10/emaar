@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#253e59">
+  <meta name="theme-color" content="#041326">
   <meta name="description" content="جولة بصرية مستقلة في دبي. استكشف مشاريع إعمار بين خور دبي وبحيرات ذا أويسيس وشاطئ البحر.">
   <meta property="og:title" content="إعمار | دبي من منظور آخر">
   <meta property="og:description" content="جولة بصرية مستقلة في دبي. استكشف مشاريع إعمار بين خور دبي وبحيرات ذا أويسيس وشاطئ البحر.">
@@ -33,8 +33,36 @@
           <path fill-rule="evenodd" d="M798 3H870C912 3 944 13 944 45C944 71 921 83 895 87C931 97 948 159 999 169H956C928 164 907 104 880 94Q872 90 854 90H829V153Q829 166 838 169H798Q806 166 806 153V19Q806 6 798 3ZM829 10V83H862C902 83 919 70 919 45Q919 10 865 10Z"/>
         </g>
       </symbol>
+      <symbol id="skyline-mark" viewBox="0 0 46 50">
+        <g fill="url(#goldMarkGrad)">
+          <rect x="6" y="25" width="4" height="23" rx="1"/>
+          <rect x="12" y="18" width="4.5" height="30" rx="1"/>
+          <path d="M19 48V15L21 15V9L22.3 9V1.5H23.7V9L25 9V15L27 15V48Z"/>
+          <rect x="29.5" y="19" width="4.5" height="29" rx="1"/>
+          <rect x="36" y="26" width="4" height="22" rx="1"/>
+        </g>
+      </symbol>
+      <linearGradient id="goldMarkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#f3dca4"/>
+        <stop offset="55%" stop-color="#d8b36a"/>
+        <stop offset="100%" stop-color="#a8803c"/>
+      </linearGradient>
+      <linearGradient id="goldArcGrad" x1="0%" y1="0%" x2="100%" y2="60%">
+        <stop offset="0%" stop-color="#d8b36a" stop-opacity="0"/>
+        <stop offset="35%" stop-color="#e9cb87" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="#c49849" stop-opacity="0.92"/>
+      </linearGradient>
+      <linearGradient id="swooshGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#c89e4e" stop-opacity="0"/>
+        <stop offset="22%" stop-color="#e2bf76" stop-opacity="0.92"/>
+        <stop offset="50%" stop-color="#f5dfb0" stop-opacity="1"/>
+        <stop offset="78%" stop-color="#e2bf76" stop-opacity="0.92"/>
+        <stop offset="100%" stop-color="#c89e4e" stop-opacity="0"/>
+      </linearGradient>
+      <symbol id="headset" viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></symbol>
+      <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
       <symbol id="diagonal" viewBox="0 0 24 24"><path d="M19 19 5 5m0 13V5h13"/></symbol>
-      <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
       <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></symbol>
       <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
       <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
@@ -46,15 +74,38 @@
   <div id="track" aria-hidden="true"></div>
   <div id="stage">
     <header>
-      <button class="menu-link" data-open="menu"><i aria-hidden="true"></i><span>القائمة</span></button>
-      <button class="mini" data-jump="0" aria-label="العودة للبداية"><svg viewBox="0 0 1000 172" aria-hidden="true"><use href="#logo"/></svg></button>
+      <div class="header-start">
+        <button class="menu-link mobile-only" data-open="menu" aria-label="القائمة"><i aria-hidden="true"></i></button>
+        <button class="brand" data-jump="0" aria-label="إعمار — العودة للبداية">
+          <svg class="brand-emblem" viewBox="0 0 46 50" aria-hidden="true"><use href="#skyline-mark"/></svg>
+          <svg class="brand-word" viewBox="0 0 1000 172" aria-hidden="true"><use href="#logo"/></svg>
+        </button>
+      </div>
+
+      <nav class="top-nav" aria-label="أقسام الموقع">
+        <button data-jump="0" aria-current="true">البداية</button>
+        <button data-jump="1">كريك واترز</button>
+        <button data-jump="2">ماريفا</button>
+        <button data-jump="3">صن رايز باي</button>
+      </nav>
+
       <div class="utilities">
-        <button class="contact" data-open="contact"><span>تواصل معنا</span><svg class="icon diag" aria-hidden="true"><use href="#diagonal"/></svg></button>
+        <button class="glass-pill contact-pill" data-open="contact">
+          <svg class="icon gold" aria-hidden="true"><use href="#headset"/></svg>
+          <i class="sep" aria-hidden="true"></i>
+          <span>تواصل معنا</span>
+          <svg class="icon gold arrow" aria-hidden="true"><use href="#arrow-left"/></svg>
+        </button>
       </div>
     </header>
+
     <main>
       <section id="cover" class="scene" aria-label="البداية">
         <div class="sky plane"><img src="assets/sky.webp" fetchpriority="high" alt="سماء دبي وقت الفجر فوق الغيوم"></div>
+        <svg class="corner-arcs" viewBox="0 0 600 440" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+          <path d="M90,-10 C310,10 495,120 620,340" fill="none" stroke="url(#goldArcGrad)" stroke-width="2.6"/>
+          <path d="M165,-10 C355,22 515,132 625,315" fill="none" stroke="url(#goldArcGrad)" stroke-width="1.3" opacity="0.72"/>
+        </svg>
         <h1><span class="sr">إعمار، دبي من منظور آخر</span><svg class="title" viewBox="0 0 1000 172" aria-hidden="true"><use href="#logo"/></svg></h1>
         <div class="emirates-plane" aria-hidden="true">
           <span class="contrail contrail-top"></span>
@@ -65,7 +116,17 @@
         <div class="clouds"><img src="assets/cloud.webp" alt=""></div>
         <div class="intro">
           <h2>دبي من منظور آخر</h2>
-          <button class="explore" data-jump="1"><span>استكشف المشاريع</span><span class="round"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></button>
+          <svg class="gold-swoosh" viewBox="0 0 460 28" aria-hidden="true">
+            <path d="M12,24 Q230,-6 448,14 Q230,4 12,24 Z" fill="url(#swooshGrad)"/>
+          </svg>
+          <button class="explore" data-jump="1">
+            <span class="explore-line">
+              <i class="hairline" aria-hidden="true"></i>
+              <span>استكشف المشاريع</span>
+              <i class="hairline" aria-hidden="true"></i>
+            </span>
+            <span class="round gold-round"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>
+          </button>
         </div>
       </section>
 
@@ -110,23 +171,36 @@
         </div>
         <div class="closing">
           <h2>أيّ إطلالة تختار؟</h2>
+          <svg class="gold-swoosh" viewBox="0 0 460 28" aria-hidden="true">
+            <path d="M12,24 Q230,-6 448,14 Q230,4 12,24 Z" fill="url(#swooshGrad)"/>
+          </svg>
           <div id="choices"></div>
           <button class="pill" data-open="detail"><span>تفاصيل المشروع</span><svg class="icon diag" aria-hidden="true"><use href="#diagonal"/></svg></button>
         </div>
         <small>تصوّر تصميمي مستقل. الصور تخيّلية.</small>
       </section>
     </main>
+
     <div class="mist" aria-hidden="true"><img src="assets/cloud.webp" alt=""></div>
     <div class="slats" aria-hidden="true"></div>
     <div class="shutters" aria-hidden="true"><div></div><div></div></div>
+
     <footer>
-      <button class="audio" id="audio" aria-pressed="true"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span>الصوت يعمل</span></button>
-      <div class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span>دبي، الإمارات العربية المتحدة</span></div>
+      <button class="glass-pill audio" id="audio" aria-pressed="true">
+        <i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
+        <span>الصوت يعمل</span>
+      </button>
+      <div class="glass-pill location">
+        <svg class="icon gold" aria-hidden="true"><use href="#pin"/></svg>
+        <i class="sep" aria-hidden="true"></i>
+        <span>دبي، الإمارات العربية المتحدة</span>
+      </div>
       <nav id="steps" aria-label="مشاريع إعمار"></nav>
-      <button class="round" id="next" aria-label="المشهد التالي"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+      <button class="round gold-round" id="next" aria-label="المشهد التالي"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
     </footer>
     <div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
   </div>
+
   <dialog id="modal" aria-labelledby="modalTitle">
     <div id="panel">
       <button class="round close" aria-label="إغلاق" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
